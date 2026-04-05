@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Agentic Search Challenge</p>
+        <h1>Trace the web. Shape the market.</h1>
+        <p class="lede">
+          Turn a topic query into a citation-backed entity table with search, scraping, extraction,
+          and source-level traceability.
+        </p>
+      </section>
+
+      <section class="panel query-panel">
+        <form id="query-form">
+          <label for="query">Topic query</label>
+          <div class="query-row">
+            <input id="query" name="query" value="{{ default_query }}" />
+            <button type="submit">Run</button>
+          </div>
+          <p class="hint">
+            Examples: "top pizza places in Brooklyn", "open source database tools", "AI startups in healthcare"
+          </p>
+        </form>
+      </section>
+
+      <section class="panel status-panel" id="status-panel">
+        <div class="status-top">
+          <span class="status-dot"></span>
+          <span id="status-text">Ready</span>
+        </div>
+        <pre id="meta"></pre>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-head">
+          <h2>Entity table</h2>
+          <p>Every populated cell carries citations and a freshness-risk label.</p>
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
